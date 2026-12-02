@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-teaching-mode.svg)](https://www.npmjs.com/package/dsh-teaching-mode)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-214%20passing-brightgreen.svg)](#开发)
+[![tests](https://img.shields.io/badge/tests-221%20passing-brightgreen.svg)](#开发)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4B6BFB.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
 > 给 DeepSeek Harness 装一个"会按老师方式教"的开关：**一次一个小知识点 → 讲完立刻出题 → 知识点收口补题 → 小节出复习资料**。
@@ -88,16 +88,18 @@ git clone https://github.com/wbj19552259912-netizen/dsh-teaching-mode.git
 
 装完重启 DSH（或让 profile 重新加载）。
 
-## 界面
+## 没有界面，只有命令
 
-装好后有两处界面，都在 DSH 原生 UI 里：
+这个插件**不提供任何界面**：没有设置页，也没有对话侧边栏。全部靠 `/teaching` 命令和教师模式工具驱动。
 
-| 位置 | 内容 |
+| 想做什么 | 怎么做 |
 |---|---|
-| **设置 → 教学** | 插件简介、开关（新会话默认开启）、教学流程、铁律、命令用法 |
-| **对话区「教学」页签** | 与「思维链」「请求上下文」并排，随手可查流程与铁律 |
+| 本会话开启 | `/teaching on` |
+| 本会话关闭 | `/teaching off` |
+| 看状态 / 阶段 / 回执码 | `/teaching status` |
+| 新会话默认开启 | 在插件配置里设 `defaultOn: true` |
 
-> 设置里的开关是**本机偏好**（浏览器本地保存），表示"新会话想不想默认开课"；具体某个会话的即时开关仍用 `/teaching on` / `/teaching off`。
+> 开关只影响**当前会话**。关掉时插件完全静默，不干预普通对话。
 
 ## 讲义自动落盘
 

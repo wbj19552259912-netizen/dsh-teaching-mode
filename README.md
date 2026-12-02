@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-teaching-mode.svg)](https://www.npmjs.com/package/dsh-teaching-mode)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-214%20passing-brightgreen.svg)](#development)
+[![tests](https://img.shields.io/badge/tests-221%20passing-brightgreen.svg)](#development)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4B6BFB.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
 > A switchable **teaching mode** for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): one mini-topic at a time → quiz right after → topic wrap-up quiz → section review sheet.
@@ -73,16 +73,18 @@ git clone https://github.com/wbj19552259912-netizen/dsh-teaching-mode.git
 
 Restart DSH (or reload the profile) afterwards.
 
-## UI
+## No settings page — commands only
 
-Two surfaces, both native DSH UI:
+This plugin ships **no UI surface**: there is no settings page and no conversation side panel. Everything runs through the `/teaching` commands and the teacher-mode tools.
 
-| Where | What |
+| You want | Do this |
 |---|---|
-| **Settings → Teaching** | Plugin summary, a "default on for new sessions" switch, the teaching loop, hard rules and command list |
-| **Conversation "Teaching" tab** | Sits next to "Chain of thought" / "Request context"; the loop and rules always at hand |
+| Turn it on for this session | `/teaching on` |
+| Turn it off for this session | `/teaching off` |
+| Check status / phase / receipt code | `/teaching status` |
+| Start new sessions in teaching mode | set `defaultOn: true` in the plugin config |
 
-> The settings switch is a **local preference** (browser storage) meaning "start new sessions in teaching mode". Toggling a specific session still uses `/teaching on` / `/teaching off`.
+> Toggling always affects the **current session** only. When it is off, the plugin stays silent and never touches normal conversation.
 
 ## Notes are written to disk automatically
 

@@ -846,6 +846,43 @@ const twice = syncRead();
 check('[并账] 第二次启动再同步，欠账条数不变（幂等）',
   twice['session-sync-a-1111'].debts.length === 1,
   `第二次=${twice['session-sync-a-1111'].debts.length}`);
+// ── v0.10.2 教学大纲状态机（真机：重提大纲抹掉确认 / 门槛过严逼人 force / force 无留痕）──
+const rSyl = rTool('teaching_syllabus');
+const rStart = rTool('teaching_start');
+const sylOk = [
+  '第1章 绪论', '第1节 基本概念', '- 微点1 态与算符', '- 微点2 测量', '- 微点3 演化',
+  '第2章 一维势阱', '第1节 无限深势阱', '- 微点4 能级', '- 微点5 波函数',
+].join('\n');
+const sylShort = ['第1章 简介', '- 微点1 甲', '- 微点2 乙', '- 微点3 丙'].join('\n');
+const newSess = async (sid, subject) => {
+  await relaySetup.execute({ subject, material: '讲义 10 页', material_mode: 'outline' }, { agent: { id: sid }, header: { cwd: relayRoot } });
+  await rTool('teaching_prepare').execute({ confirmed: true, note: '材料齐、真题2套' }, { agent: { id: sid } });
+};
+const sylC = 'syl-c';
+await newSess(sylC, '量子力学入门');
+const cSubmit = String(await rSyl.execute({ content: sylOk, mode: 'chapter' }, { agent: { id: sylC } }));
+check('[大纲] 9 行 5 微点通过体检（v0.10.2 门槛 5 行 / 4 微点）', cSubmit.includes('已收下') && !cSubmit.includes('太短'), cSubmit.split('\n')[0]);
+const cConfirm = String(await rSyl.execute({ content: sylOk, mode: 'chapter', confirmed: true }, { agent: { id: sylC } }));
+const cReady = rRead()[sylC];
+check('[大纲] 确认后进入 ready 并给出回执码', cReady.phase === 'ready' && /^TM-[A-Z0-9]{4}$/.test(cReady.receipt) && cConfirm.includes('开课回执码'), `${cReady.phase} ${cReady.receipt}`);
+const cAgain = String(await rSyl.execute({ content: sylOk + '\n第3章 追加\n- 微点6 补充', mode: 'chapter' }, { agent: { id: sylC } }));
+const cBack = rRead()[sylC];
+check('[大纲] 未开课重提：回执码作废、回到待确认', cBack.phase === 'syllabus' && !cBack.receipt && !cBack.syllabus.confirmedAt && cAgain.includes('重新确认'), `${cBack.phase} / ${cBack.receipt || '无码'}`);
+await rSyl.execute({ content: sylOk, mode: 'chapter', confirmed: true }, { agent: { id: sylC } });
+const cReceipt = rRead()[sylC].receipt;
+await rStart.execute({ receipt: cReceipt }, { agent: { id: sylC } });
+check('[大纲] 回执码开课后阶段为 teaching', rRead()[sylC].phase === 'teaching', rRead()[sylC].phase);
+const cEdit = String(await rSyl.execute({ content: sylOk + '\n第3章 追加\n- 微点6 补充', mode: 'chapter' }, { agent: { id: sylC } }));
+const cAfter = rRead()[sylC];
+check('[大纲] 已开课重提：确认状态与回执码都保留', cAfter.phase === 'teaching' && !!cAfter.syllabus.confirmedAt && cAfter.receipt === cReceipt && cEdit.includes('保留'), `${cAfter.phase} / ${cAfter.syllabus.confirmedAt ? 'confirmed' : 'EMPTY'} / ${cAfter.receipt}`);
+const sylD = 'syl-d';
+await newSess(sylD, '短课测试');
+const dNo = String(await rSyl.execute({ content: sylShort, mode: 'chapter' }, { agent: { id: sylD } }));
+check('[大纲] 4 行短大纲被体检拦下', dNo.includes('至少 5 行') && !rRead()[sylD].syllabus, dNo.split('\n')[0]);
+const dForce = String(await rSyl.execute({ content: sylShort, mode: 'chapter', force: true }, { agent: { id: sylD } }));
+const dSess = rRead()[sylD];
+check('[大纲] force 强推留痕', !!(dSess.syllabus && dSess.syllabus.forced === true) && dForce.includes('未过体检'), String(dSess.syllabus && dSess.syllabus.forced));
+
 try { fs.unlinkSync(syncFile); } catch { /* 忽略 */ }
 try { fs.unlinkSync(rFile); } catch { /* 忽略 */ }
 
