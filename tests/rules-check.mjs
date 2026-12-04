@@ -1,6 +1,6 @@
 // 验证规程与状态头里的关键约束是否真的写进去了
 // （注意：有些约束在 CORE_RULES 里，有些只在 sessionHeader 的输出里，所以要分别检查）
-import { CORE_RULES, CORE_RULES_COMPACT, IDLE_HINT, sessionHeader } from '../lib/rules.js';
+import { CORE_RULES, CORE_RULES_COMPACT, IDLE_HINT, sessionHeader, dropOpeningSections } from '../lib/rules.js';
 
 const coreChecks = [
   ['一次只做一章', '问学生要不要开始下一章'],
@@ -77,6 +77,21 @@ for (const [name, needle] of headerChecks) {
   const ok = header.includes(needle);
   if (ok) pass++;
   console.log(`${ok ? '✅' : '❌'} ${name}（找 "${needle}"）`);
+}
+
+const teachingRules = dropOpeningSections(CORE_RULES);
+const phaseChecks = [
+  ['上课档剔除开课三节（〇开课流程）', !teachingRules.includes('### 〇、开课流程')],
+  ['上课档剔除第一节（备课）', !teachingRules.includes('### 一、备课')],
+  ['上课档保留讲解模板', teachingRules.includes('### 四、怎么讲')],
+  ['上课档保留门禁', teachingRules.includes('### 七、出题门禁')],
+  ['开课档仍含开课流程', CORE_RULES.includes('### 〇、开课流程')],
+];
+console.log('\n=== 阶段裁剪（2026-12-04 A 方案）===');
+for (const [name, ok] of phaseChecks) {
+  total++;
+  if (ok) pass++;
+  console.log(`${ok ? '✅' : '❌'} ${name}`);
 }
 
 console.log('\n=== CORE_RULES_COMPACT（长课精简档）===');

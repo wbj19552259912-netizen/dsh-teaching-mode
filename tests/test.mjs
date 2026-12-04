@@ -671,6 +671,12 @@ check('门禁：学生答题后没写新讲解就出下一题，被拒绝', type
 stream('g1', 8, gLong.slice(0, 200));   // 同一讲次内补 200 字新讲解
 const gAllowAnswered = gate(askExec('g1'));
 check('门禁：答题后补足新讲解再出题，放行', gAllowAnswered === undefined, String(gAllowAnswered).slice(0, 40));
+// 2026-12-04 兜底（UML 课连续 12 次 chars=0，学生一张卡都收不到）：同一讲次连拒 3 次后放行一次
+userSay('g1', '继续');            // 新讲次，正文清空
+const gStreak = [gate(askExec('g1')), gate(askExec('g1')), gate(askExec('g1'))];
+check('门禁：连拒 3 次后放行一次，避免学生一张卡片都收不到',
+  typeof gStreak[0] === 'string' && typeof gStreak[1] === 'string' && gStreak[2] === undefined,
+  JSON.stringify(gStreak.map((x) => (x === undefined ? 'pass' : 'deny'))));
 // ── 18b. 纯文本出题的事后纠偏（v0.9.6）──
 // 英语课的单元卷、ABCD 选择题是模型直接写在正文里的，不经过任何工具调用，
 // examGate 拦不住；这里验证「判定 → 记账 → 下一轮强制补讲 → 只纠一次」。
