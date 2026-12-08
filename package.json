@@ -1,8 +1,8 @@
-{
+﻿{
   "name": "dsh-teaching-mode",
-  "version": "0.10.8",
+  "version": "0.10.9",
   "type": "module",
-  "description": "AI 讲课时最大的毛病是「一口气倒完一章，从不考你」——看完感觉懂了，考完什么都不会。教师模式把它改成闭环：一次只讲一小节，讲完立刻出题，错题按概念/推理/记法/计算分层记账，关掉对话重开进度还在。/teaching on 开启，默认关，不干扰日常对话。 A quiz-first teaching loop for DeepSeek Harness.",
+  "description": "AI 璁茶鏃舵渶澶х殑姣涚梾鏄€屼竴鍙ｆ皵鍊掑畬涓€绔狅紝浠庝笉鑰冧綘銆嶁€斺€旂湅瀹屾劅瑙夋噦浜嗭紝鑰冨畬浠€涔堥兘涓嶄細銆傛暀甯堟ā寮忔妸瀹冩敼鎴愰棴鐜細涓€娆″彧璁蹭竴灏忚妭锛岃瀹岀珛鍒诲嚭棰橈紝閿欓鎸夋蹇?鎺ㄧ悊/璁版硶/璁＄畻鍒嗗眰璁拌处锛屽叧鎺夊璇濋噸寮€杩涘害杩樺湪銆?teaching on 寮€鍚紝榛樿鍏筹紝涓嶅共鎵版棩甯稿璇濄€?A quiz-first teaching loop for DeepSeek Harness.",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
