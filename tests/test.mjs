@@ -684,17 +684,17 @@ check('门禁：学生答题后不写新讲解也能出下一题（2026-12-08 �
 stream('g1', 8, gLong.slice(0, 200));   // 同一讲次内补 200 字新讲解
 const gAllowAnswered = gate(askExec('g1'));
 check('门禁：答题后补足新讲解再出题，放行', gAllowAnswered === undefined, String(gAllowAnswered).slice(0, 40));
-// 2026-12-04 真机（3b1fa9c5）：原「连拒 3 次放行」兜底会让空正文第 3 次直接出题 → 已撤销，改为文案升级
+// 2026-12-08 学生要求「改完不许循环」：连拒 3 次必须放行（恢复放行兜底，但只兜第 3 次）
 userSay('g1', '继续');            // 新讲次，正文清空
 const gSd1 = gate(askExec('g1'));
 const gSd2 = gate(askExec('g1'));
 const gSd3 = gate(askExec('g1'));
-check('门禁：连拒 3 次仍不放行（撤销「连拒放行」兜底）',
-  typeof gSd1 === 'string' && typeof gSd2 === 'string' && typeof gSd3 === 'string',
+check('门禁：同一学生轮连拒 3 次放行（学生要求不许循环）',
+  typeof gSd1 === 'string' && typeof gSd2 === 'string' && gSd3 === undefined,
   JSON.stringify([gSd1, gSd2, gSd3].map((x) => (x === undefined ? 'pass' : 'deny'))));
 check('门禁：第 2 次拒绝起附六段骨架模板',
-  !gSd1.includes('### 是什么') && gSd2.includes('### 是什么') && gSd3.includes('第 3 次被拒'),
-  JSON.stringify({ d1: gSd1.includes('### 是什么'), d2: gSd2.includes('### 是什么'), d3: gSd3.includes('第 3 次被拒') }));
+  !gSd1.includes('### 是什么') && gSd2.includes('### 是什么') && gSd2.includes('第 2 次被拒'),
+  JSON.stringify({ d1: gSd1.includes('### 是什么'), d2: gSd2.includes('### 是什么') }));
 // ── 18b. 纯文本出题的事后纠偏（v0.9.6）──
 // 英语课的单元卷、ABCD 选择题是模型直接写在正文里的，不经过任何工具调用，
 // examGate 拦不住；这里验证「判定 → 记账 → 下一轮强制补讲 → 只纠一次」。

@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-teaching-mode.svg)](https://www.npmjs.com/package/dsh-teaching-mode)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-223%20passing-brightgreen.svg)](#development)
+[![tests](https://img.shields.io/badge/tests-228%20passing-brightgreen.svg)](#development)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4B6BFB.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
 > A switchable **teaching mode** for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): one mini-topic at a time → quiz right after → topic wrap-up quiz → section review sheet.
@@ -214,8 +214,8 @@ The plugin is pure injection plus a state file, **it leaves no hooks behind**; d
 
 ```sh
 node --check lib/index.js     # syntax
-node tests/test.mjs           # 154 contract tests (local mock host, no model calls, no cost)
-node tests/client-test.mjs    # 25 client tests
+node tests/test.mjs           # 184 contract tests (local mock host, no model calls, no cost)
+node tests/client-test.mjs    # 28 client tests
 node tests/default-on-test.mjs # 16 default-on tests
 node tests/rules-check.mjs    # 29 protocol checks
 ```
