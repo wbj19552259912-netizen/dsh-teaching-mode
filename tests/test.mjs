@@ -695,6 +695,14 @@ check('门禁：同一学生轮连拒 3 次放行（学生要求不许循环）'
 check('门禁：第 2 次拒绝起附六段骨架模板',
   !gSd1.includes('### 是什么') && gSd2.includes('### 是什么') && gSd2.includes('第 2 次被拒'),
   JSON.stringify({ d1: gSd1.includes('### 是什么'), d2: gSd2.includes('### 是什么') }));
+// 2026-12-08 学生要求「接近 100%」：拒绝时回传上一条已写好的正文，模型可直接复制
+userSay('g1', '继续');
+stream('g1', 9, '这是一段普通的讲解正文，'.repeat(15));   // 上一条：225 字，信号不中
+stream('g1', 10, '');                                      // 本条：空正文直接出卡
+const gRecall = gate(askExec('g1'));
+check('门禁：拒绝时回传上一条已写好的正文（学生要求接近 100%）',
+  typeof gRecall === 'string' && gRecall.includes('你上一条消息已经写好的正文'),
+  String(gRecall).slice(0, 50));
 // ── 18b. 纯文本出题的事后纠偏（v0.9.6）──
 // 英语课的单元卷、ABCD 选择题是模型直接写在正文里的，不经过任何工具调用，
 // examGate 拦不住；这里验证「判定 → 记账 → 下一轮强制补讲 → 只纠一次」。
