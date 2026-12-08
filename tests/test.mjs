@@ -680,7 +680,7 @@ stream('g1', 8, gLong);
 check('门禁：答题场景铺垫——正常讲解后放行', gate(askExec('g1')) === undefined);
 answerCard('g1');                 // 学生在卡片上作答，没有新的 inbox 消息
 const gDenyAnswered = gate(askExec('g1'));
-check('门禁：学生答题后没写新讲解就出下一题，被拒绝', typeof gDenyAnswered === 'string' && gDenyAnswered.includes('已经作答'), String(gDenyAnswered).slice(0, 60));
+check('门禁：学生答题后不写新讲解也能出下一题（2026-12-08 空转修复）', gDenyAnswered === undefined, String(gDenyAnswered).slice(0, 60));
 stream('g1', 8, gLong.slice(0, 200));   // 同一讲次内补 200 字新讲解
 const gAllowAnswered = gate(askExec('g1'));
 check('门禁：答题后补足新讲解再出题，放行', gAllowAnswered === undefined, String(gAllowAnswered).slice(0, 40));
