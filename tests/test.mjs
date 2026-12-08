@@ -614,6 +614,12 @@ check('门禁：同一讲次已放行后可连出', gAllow2 === undefined, Strin
 userSay('g1', '继续');            // 学生发新消息 → 上一讲作废
 const gDeny2 = gate(askExec('g1'));
 check('门禁：学生发新消息后没讲又出题，再次拒绝', typeof gDeny2 === 'string' && gDeny2.includes('出题被拒绝'), String(gDeny2).slice(0, 40));
+
+// 2026-12-08 用户要求：正文一条、卡片一条 = 没讲。门禁只看本条 assistant 消息的正文。
+stream('g1', 2, gLong);          // 第一条：正文（用户能看到）
+stream('g1', 3, '');             // 第二条：只有卡片，正文空
+const gTwoMsg = gate(askExec('g1'));
+check('门禁：正文一条、卡片一条 = 没讲，被拒', typeof gTwoMsg === 'string' && gTwoMsg.includes('出题被拒绝'), String(gTwoMsg).slice(0, 40));
 stream('g1', 3, '这是一段足够长的讲课正文');
 const gShort = gate(askExec('g1'));
 check('门禁：正文不足 300 字且无结构信号仍拒绝', typeof gShort === 'string' && gShort.includes('出题被拒绝'), String(gShort).slice(0, 40));
@@ -636,6 +642,13 @@ userSay('g1', '继续');
 stream('g1', 4, gLong, 'reasoning-delta');
 const gThink = gate(askExec('g1'));
 check('门禁：思考过程不算讲解', typeof gThink === 'string', String(gThink).slice(0, 40));
+
+// 2026-12-08 计算机网络课事故：模型把整段讲解写进 reasoning、正文为空，门禁连拒 8 次，它只会重发卡片。
+// 现在拒绝信息里回传思考原文，模型把它贴进正文即可放行——放行条件不变，只是把路指出来。
+check('门禁：拒绝时告诉模型「思考」用户看不到', typeof gThink === 'string' && gThink.includes('用户看不到'), String(gThink).slice(0, 40));
+check('门禁：思考原文被回传进拒绝信息', typeof gThink === 'string' && gThink.includes('正规式是描述词法单元'), '');
+const gThink2 = gate(askExec('g1'));
+check('门禁：连续被拒时回传更长原文', typeof gThink2 === 'string' && gThink2.includes('正规式是描述词法单元'), String(gThink2).slice(0, 40));
 stream('g2', 1, '');
 check('门禁：教师模式关闭时不拦', gate(askExec('g2')) === undefined);
 stream('g3', 1, '');
@@ -696,6 +709,16 @@ const gFix1 = gSec.text({ scope: { id: 'g1' } });
 check('纠偏：下一轮开头要求那批题作废重讲', gFix1.includes('上一轮违规') && gFix1.includes('作废'), (gFix1.match(/【教师模式·上一轮违规[^\n]*/) || [''])[0]);
 const gFix2 = gSec.text({ scope: { id: 'g1' } });
 check('纠偏：只纠一次，不重复念', !gFix2.includes('上一轮违规'), '');
+
+// 2026-12-08 计算机网络课：被拒后模型改成「只写正文、不调卡片」，学生照样拿不到题。
+// 下一轮开头必须提醒它把卡片补上。
+userSay('g1', '继续');
+stream('g1', 9, gLong);            // 只写正文，没有调用卡片
+stream('g1', 10, '');              // 下一轮开始：上一轮被记成 { text, hadCard:false }
+const gNoCard = gSections[0].text({ scope: { id: 'g1' } });
+check('提醒：只写正文不出卡，下一轮要求补卡片', gNoCard.includes('只写了讲解正文'), '');
+const gNoCard2 = gSections[0].text({ scope: { id: 'g1' } });
+check('提醒：只提醒一次', !gNoCard2.includes('只写了讲解正文'), '');
 const gAfterFix = JSON.parse(fs.readFileSync(gFile, 'utf8'));
 check('纠偏：注入后状态里的记账已清空', !(gAfterFix.sessions.g1 && gAfterFix.sessions.g1.quizDump), JSON.stringify(gAfterFix.sessions.g1 && gAfterFix.sessions.g1.quizDump));
 try { fs.unlinkSync(gFile); } catch { /* 忽略 */ }
