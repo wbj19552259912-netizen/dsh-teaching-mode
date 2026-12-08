@@ -615,11 +615,11 @@ userSay('g1', '继续');            // 学生发新消息 → 上一讲作废
 const gDeny2 = gate(askExec('g1'));
 check('门禁：学生发新消息后没讲又出题，再次拒绝', typeof gDeny2 === 'string' && gDeny2.includes('出题被拒绝'), String(gDeny2).slice(0, 40));
 
-// 2026-12-08 用户要求：正文一条、卡片一条 = 没讲。门禁只看本条 assistant 消息的正文。
+// 2026-12-08 回滚：模型做不到「正文和工具同一条消息」，讲解一条、卡片一条是常态，必须放行。
 stream('g1', 2, gLong);          // 第一条：正文（用户能看到）
 stream('g1', 3, '');             // 第二条：只有卡片，正文空
 const gTwoMsg = gate(askExec('g1'));
-check('门禁：正文一条、卡片一条 = 没讲，被拒', typeof gTwoMsg === 'string' && gTwoMsg.includes('出题被拒绝'), String(gTwoMsg).slice(0, 40));
+check('门禁：正文一条、卡片一条 = 放行（框架不支持同条）', gTwoMsg === undefined, String(gTwoMsg).slice(0, 40));
 stream('g1', 3, '这是一段足够长的讲课正文');
 const gShort = gate(askExec('g1'));
 check('门禁：正文不足 300 字且无结构信号仍拒绝', typeof gShort === 'string' && gShort.includes('出题被拒绝'), String(gShort).slice(0, 40));
@@ -710,15 +710,12 @@ check('纠偏：下一轮开头要求那批题作废重讲', gFix1.includes('上
 const gFix2 = gSec.text({ scope: { id: 'g1' } });
 check('纠偏：只纠一次，不重复念', !gFix2.includes('上一轮违规'), '');
 
-// 2026-12-08 计算机网络课：被拒后模型改成「只写正文、不调卡片」，学生照样拿不到题。
-// 下一轮开头必须提醒它把卡片补上。
+// 2026-12-08 回滚：删掉「只写正文不出卡」提醒（它逼着模型每轮刷卡，真机退化成确认卡）。
 userSay('g1', '继续');
 stream('g1', 9, gLong);            // 只写正文，没有调用卡片
-stream('g1', 10, '');              // 下一轮开始：上一轮被记成 { text, hadCard:false }
+stream('g1', 10, '');              // 下一轮开始
 const gNoCard = gSections[0].text({ scope: { id: 'g1' } });
-check('提醒：只写正文不出卡，下一轮要求补卡片', gNoCard.includes('只写了讲解正文'), '');
-const gNoCard2 = gSections[0].text({ scope: { id: 'g1' } });
-check('提醒：只提醒一次', !gNoCard2.includes('只写了讲解正文'), '');
+check('提醒：只写正文不出卡，不再额外催卡片', !gNoCard.includes('只写了讲解正文'), '');
 const gAfterFix = JSON.parse(fs.readFileSync(gFile, 'utf8'));
 check('纠偏：注入后状态里的记账已清空', !(gAfterFix.sessions.g1 && gAfterFix.sessions.g1.quizDump), JSON.stringify(gAfterFix.sessions.g1 && gAfterFix.sessions.g1.quizDump));
 try { fs.unlinkSync(gFile); } catch { /* 忽略 */ }

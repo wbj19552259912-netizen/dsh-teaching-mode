@@ -1,0 +1,265 @@
+
+> dsh-teaching-mode@0.10.8 test
+> node tests/test.mjs && node tests/client-test.mjs && node tests/default-on-test.mjs
+
+✅ 导出 name / inject / apply — inject=["systemPrompt"]
+✅ inject 含 systemPrompt
+✅ 注册了 systemPrompt.section — teaching-mode:rules
+✅ section 文本是函数（可动态）
+✅ section 带有限 order（Host 会校验，缺了整段注入会失败） — 950
+✅ 注册了 /teaching 命令
+✅ 注入经 ctx.effect 包裹 — teaching-mode:section
+✅ 参数在 invocation.args 里也能识别（on） — 教师模式已开启（本会话）：尚未设置课题（用 /teaching setup 设置）
+✅ 参数在 args 里也能识别（setup） — 已记录：课题「数学」｜教材「高数上册」
+✅ 参数在 rawInput 里仍能识别（off） — 教师模式已关闭（本会话）。后续按普通对话进行，规程不再注入。
+✅ 无参数时回落到查状态 — 教师模式：已关闭（本会话）
+✅ 未开启时注入识别提示（非空） — 694 字符
+✅ 识别提示含"开启教师模式"触发条件
+✅ 识别提示要求先备课
+✅ 识别提示不含三级粒度规程（说明是轻量档）
+✅ 识别提示显著短于完整规程 — 694 字符
+✅ on 返回 success — 教师模式已开启（本会话）：尚未设置课题（用 /teaching setup 设置）
+✅ 开启后注入非空 — 5270 字符
+✅ 注入含微点模板约定
+✅ 注入含小节复习资料要求
+✅ 注入含"先问，不猜"备课要求
+✅ 注入含作业题不配检验题
+✅ setup 记录课题与教材 — 已记录：课题「汇编语言」｜教材「王爽《汇编语言》第四版」
+资料落盘目录：（未取到本对话工作目录，落盘目录待定）
+✅ progress 记录进度
+✅ debt 记录欠账
+✅ done 记录已完成
+✅ gen 记录已生成教材的章 — 已记录「第1章」教材已生成。共 1 章：第1章
+✅ gen 重复记录不重复加入 — 已记录「第1章」教材已生成。共 1 章：第1章
+✅ next 设置下一章 — 下一章已设为「第2章」。学到当前章末尾时会先只生成这一章，不越到更后面。
+✅ learn 标记学完并提示继续 — 已标记学完「第1章」。共 1 章：第1章
+✅ learn 缺参数报错 — 用法：/teaching learn <已学完的章>
+✅ status 显示逐章进度 — 教师模式：已开启（本会话）
+✅ 状态变化反映到注入文本
+✅ status 汇总显示 — 教师模式：已开启（本会话）
+✅ setup 缺参数返回 error — 用法：/teaching setup <课题> | <教材>
+✅ progress 缺参数返回 error — 用法：/teaching progress <当前章>
+✅ debt 缺参数返回 error — 用法：/teaching debt <欠账内容>
+✅ done 缺参数返回 error — 用法：/teaching done <已讲完内容>
+✅ exam 记录四类考试信息 — 已记录考试信息：日期「2026-12-31」（还有 23 天）｜题型「选择20+简答30+计算50」｜范围「第1-5章，第3章最重」｜真题「历年5套，2套带答案」
+✅ exam 无参数时回显已存信息 —   题型分值：选择20+简答30+计算50
+✅ 考试信息进入教学模式注入 — - 考试：日期 2026-12-31（还有 23 天）；题型 选择20+简答30+计算50；范围 第1-5章，第3章最重；真题 历年5套，2
+✅ 注入含倒计时 — 还有 23 天
+✅ 会话隔离：s1 已关闭 — 教师模式：已关闭（本会话）
+✅ 会话隔离：s2 仍开启 — 教师模式：已开启（本会话）
+✅ 会话隔离：s2 有自己的课题
+✅ 状态文件已写入
+✅ 状态文件结构正确
+✅ 状态文件含欠账记录 — [{"id":"1","text":"第3章源程序结构","status":"open","addedAt":"2026-12-08T11:28:29.398Z","resolvedAt":"","note":""}]
+✅ reset 返回 success
+✅ reset 后状态清空
+✅ 未知子命令回落到 status
+✅ 注入文本无占位符残留
+✅ 识别"开启教师模式"→ 该会话自动开启 — {"on":true,"subject":"","material":"","chapter":"","chapterN
+✅ 识别"下课"→ 该会话自动关闭 — {"on":false,"subject":"","material":"","chapter":"","chapter
+✅ 日常提问不误触发 — null
+✅ 识别"用教师模式"变体 — {"on":true,"subject":"","material":"","chapter":"","chapterN
+✅ 注册了 9 个模型工具 — teaching_setup, teaching_prepare, teaching_syllabus, teaching_start, teaching_update, teaching_exam, teaching_mistake, teaching_note_path, teaching_toggle
+✅ 工具名齐全
+✅ 工具 schema 是 JSON Schema（含 properties/required） — {"type":"object","properties":{"subject":{"type":"string","description":"课题，如「模式识别」「汇编语言」"},"material":{"type":"string",
+✅ 工具带 output.render（DSH 要求）
+✅ 工具未声明并发安全（保守）
+✅ teaching_setup 写入课题 — 已记录课题「模式识别」｜教材「吴保俊 9章PPT」｜教材形态：未问
+资料落盘目录：（未取到本对话工作目录，落盘目录待定）
+✅ teaching_update 三项都写入 — 当前章：第1章 1.1 下一章：第2章 欠账 #1：第三章2.jpg 读图失败  ⚠️ 这门课还没完成备课（教材整理 / 教学路线 / 试卷情况）。开讲前先补齐，补完调 teaching_prepar
+✅ teaching_exam 写入并算倒计时 — 已记录考试信息：日期「2026-12-31」（还有 23 天）｜题型「选择20+简答30」｜范围「-」｜真题「-」
+✅ 工具写入的状态已持久化 — {"on":false,"subject":"模式识别","material":"吴保俊 9章PPT","chapter":"第1章 1.1
+✅ 空参数不修改状态 — 没有需要更新的字段。
+✅ teaching_update 支持小节三字段 — 当前小节：1.2 介绍自己 讲完：1.1 见面打招呼 下一小节：1.3 性格与爱好
+✅ 小节字段已落盘 — {"cur":"1.2 介绍自己","next":"1.3 性格与爱好"}
+✅ 已讲完小节进入数组 — ["1.1 见面打招呼"]
+✅ 讲完的小节不再算"当前小节" — currentSection=""
+✅ 累计小节数正确 — ["1.1 见面打招呼","1.3 性格与爱好"]
+✅ 状态头显示小节级进度 — - 已讲完的小节：1.1 见面打招呼、1.3 性格与爱好（共 2 节） | - 当前小节：1.2 介绍自己 | - 下一小节：1.4 爱好与习惯（讲完当前小节后接它，不要跳到更后面）
+✅ 未开课的会话只得到识别提示（不串台） — ## 教师模式（teaching mode）可用，当前未开启
+
+用户装了这个插件
+✅ 别的会话开课不影响本会话注入 — ## 教师模式（teaching mode）可用，当前未开启
+
+用户装了这个插件
+✅ 开课会话自己仍能拿到完整规程 — 5488 字符
+✅ finish-section 返回自动推进提示 — 当前小节已自动切到「2.2 一般现在时」，可以直接开讲。
+✅ 讲完一节后当前小节切到下一节 — currentSection="2.2 一般现在时"
+✅ 讲完一节后下一小节清空（已升为当前） — nextSection=""
+✅ 讲完一节后进入已学清单 — ["2.1 话题与词汇"]
+✅ 工具层一次调用完成小节推进 — current="2.3 助动词" learned=2
+✅ 整章学完写入已学完清单 — ["第2章"]
+✅ 整章学完清空小节进度 — cur="" next=""
+✅ 整章学完记录下一章 — nextChapter="第3章"
+✅ 整章学完提示按规矩只生成一章 — 下一章：「第3章」——按规矩先只生成这一章，再问学生要不要开讲。
+✅ 超长章名被拒绝 — 「当前章」太长：100 字，上限 60 字。状态每轮都要注入，请精简后重传（叙述写进讲义文件，状态里
+✅ 工具传超长字段也被拒绝 — 「课题」太长：60 字，上限 40 字。状态每轮都要注入，请精简后重传（叙述写进
+✅ 超长被拒后状态没被改动 — {}
+✅ 欠账达到上限后拒绝新增 — 未销欠账已满（50 条）：先复测销账，或把不重要的作废，再记新的。
+✅ 启动自愈：清掉"已讲完却还挂着"的当前小节 — currentSection=""
+✅ 启动自愈：清掉"已讲完却还挂着"的下一小节 — nextSection=""
+✅ 启动自愈：把超长章名拆成短名+备注 — chapter(21)="第2章 Unit 2 Hobbies 开讲" note=73字
+✅ 拆出的备注括号配对 — note 末尾=" A1（play + 球类运动）"
+✅ 已修干净后 repair 报"没有需要修复" — 没有需要修复的会话（状态已经是干净的）。
+✅ 状态头把章节备注单独一行注入 — - 章节备注：全面学习模式：词汇+语法+语音+阅读+写作+单元卷；当前进入小节 2.1 话题与词汇 
+✅ 详略不同但同一节，也算陈旧并清掉 — currentSection=""
+✅ teaching_update 暴露 finished_section / finished_chapter / generated_chapter — finished_section,next_section,current_section,learned_section,progress,finished_chapter,generated_chapter,next_chapter,debt,debt_resolved,debt_dropped,debt_note,force
+✅ teaching_update 暴露 debt_resolved / debt_dropped — finished_section,next_section,current_section,learned_section,progress,finished_chapter,generated_chapter,next_chapter,debt,debt_resolved,debt_dropped,debt_note,force
+✅ 欠账升级为可销账条目 — {"id":"1","text":"第三人称单数漏加 s","status":"open","addedAt":"2026-12-08T11:28:29.569Z","resolvedAt":"","note":""}
+✅ debts 列出未销欠账 — 未销 1 条｜已销 0 条｜作废 0 条｜错题 0 道
+✅ 按编号销账 — 已销账 #1：第三人称单数漏加 s
+✅ 已销的欠账不能再销 — 欠账 #1 已是「已销」，不用再销。
+✅ 按关键词作废 — 已作废 #2：hair 不可数
+✅ 作废后没有未销欠账 — ["resolved","dropped"]
+✅ status 显示未销/已销条数 — - 欠账：0 条未销（已销 1 条）
+✅ 已销欠账只保留最近 50 条 — debts=50
+✅ 旧字符串欠账自动迁移为带编号条目 — [{"id":"1","text":"旧账A","status":"open","addedAt":"2026-10-01T00:00:00Z","resolvedAt":"","note":""},{"id":"2","text":"旧账B","status":"open","addedAt":"2026-10-01T00:00:00Z","resolvedAt":"","note":""}]
+✅ 注入头显示待销欠账与编号 — - 待销欠账（2 条，开讲前先复测一条，答对就销账）：[1] 旧账A；[2] 旧账B
+✅ teaching_mistake 记录错题 — 已记错题（记法）：第三人称单数
+✅ 错题计数与分层落地 — {"total":1,"byLayer":{"记法":1}}
+✅ 错题明细追加到 错题本.md — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-err-28108\错题本.md
+✅ 未知错层记为未分层 — 已记错题（未分层）：if 嵌套
+✅ 错题本表格转义竖线
+✅ mistakes 命令列出分层统计 — 错题共 2 道｜分层：记法 1 / 未分层 1
+✅ review 输出错题与出题要求 — ### 复习请求
+✅ teaching_update 按关键词销账 — 已销账 #1：工具记的欠账
+✅ 注入头含待销欠账与最近错题 — - 最近错题：hair 不可数（概念）
+✅ 没有欠账与错题时 review 明说 — 没有待复习内容：既没有未销欠账，也没有错题。
+✅ 没有章末总复习时拒绝收章 — 先别收章：资料目录里没有「第2章-总复习.md」。
+✅ 总复习存在时允许收章并确认 — 已标记学完「第2章」（累计 1 章），小节进度已清空。
+✅ force 可跳过总复习检查 — 已标记学完「第4章」（累计 2 章），小节进度已清空。
+✅ index 命令生成课程索引 — 课程索引已重建：C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-dgroup-d0cNzZ\课程索引.md
+✅ 索引按第N章分组 — ## 第1章（1 个） / ## 第2章（2 个） / ## 未分章（1 个）
+✅ 索引标注文件类型
+✅ 状态落盘时自动重建索引
+✅ 注入头出现资料索引行 — - 资料索引：课程索引.md（同目录，插件自动重建，找文件先看它）## 本轮必做：给学生的用法提示（本会话只做一次）
+✅ 工具层收章同样校验总复习 — 先别收章：资料目录里没有「第9章-总复习.md」。
+✅ 工具层 force 可跳过检查 — 学完一章：第9章（小节进度已清空）
+✅ 工具 schema 暴露 force（boolean） — {"type":"boolean","description":"收章时强制跳过「章末总复习文件必须存在」的检查（确实不需要总复习时才用）"}
+✅ examDate 无法解析时给出明确提示 — - 考试：日期 一个月以后（无法解析，补成 YYYY-MM-DD 才能算倒计时）
+✅ 门禁：注册了 tools.guard — guards=1
+✅ 门禁：没写讲解就出题，被拒绝 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：补出讲解后放行（跨消息累计） — undefined
+✅ 门禁：同一讲次已放行后可连出 — undefined
+✅ 门禁：学生发新消息后没讲又出题，再次拒绝 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：正文一条、卡片一条 = 放行（框架不支持同条） — undefined
+✅ 门禁：正文不足 300 字且无结构信号仍拒绝 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：正文够 300 字即放行（信号制，关键词不强制） — undefined
+✅ 门禁：题干塞多行代码，被拒绝 — 【教师模式门禁·出题被拒绝】题干里塞了多行代码（例如「print(1 + 1)」）——代码放正文代码
+✅ 门禁：选项含「推荐」，被拒绝 — 【教师模式门禁·出题被拒绝】选项里写了「推荐/首选/最佳」这类暗示，等于泄题。
+正确做法：把这段代码
+✅ 门禁：管理类问询卡不被选项暗示误伤 — undefined
+✅ 门禁：思考过程不算讲解 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：拒绝时告诉模型「思考」用户看不到 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：思考原文被回传进拒绝信息
+✅ 门禁：连续被拒时回传更长原文 — 【教师模式门禁·出题被拒绝】这次学生提问之后，你还没有讲知识点就出了题。（本条消
+✅ 门禁：教师模式关闭时不拦
+✅ 阶段闸门：没开课（无课题）出教学内容题，被拒绝
+✅ 阶段闸门：开课前问询卡片放行 — undefined
+✅ 阶段闸门：备课阶段即使讲了也不许出题
+✅ 门禁：非出题工具不拦
+✅ 门禁：只给 block-end 整块文本也算讲了 — undefined
+✅ 门禁：答题场景铺垫——正常讲解后放行
+✅ 门禁：学生答题后没写新讲解就出下一题，被拒绝 — 【教师模式门禁·出题被拒绝】上一题学生已经作答，但你在这之后只写了 0 字，没有再讲解就出了下一题。批改（「答对了 / 
+✅ 门禁：答题后补足新讲解再出题，放行 — undefined
+✅ 门禁：连拒 3 次仍不放行（撤销「连拒放行」兜底） — ["deny","deny","deny"]
+✅ 门禁：第 2 次拒绝起附六段骨架模板 — {"d1":false,"d2":true,"d3":true}
+✅ 纠偏：纯文本出题被记账 — {"seq":7,"at":1796729309822,"options":24,"items":6}
+✅ 纠偏：下一轮开头要求那批题作废重讲 — 【教师模式·上一轮违规，本轮必须纠正】
+✅ 纠偏：只纠一次，不重复念
+✅ 提醒：只写正文不出卡，不再额外催卡片
+✅ 纠偏：注入后状态里的记账已清空
+✅ [接力] 归一化课题：上下册/括号注释不影响"同一门课" — 初中英语
+✅ [接力] suggestDataDir 在 projects 下找到已存在的同名课目录 — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-relay-N3FhGx\projects\Python\03-产出
+✅ [接力] 课题名被改写时沿用已存在的资料目录（不另建空目录） — 资料落盘目录：C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-relay-N3FhGx\projects\Python\03-产出
+✅ [接力] 两会话进度自动合并（新会话不是空账） — ["7.1 列表基础"]
+✅ [接力] 同一门课换叫法不重置备课结论 — confirmed
+✅ [接力] 未开课的新会话注入"已有的课"线索
+✅ [清理] 默认只预览不动手 — 将清理 1 条空壳会话（课题/目录/进度/欠账/错题全空）：
+  prune-s
+✅ [清理] -f 执行后空壳消失、有课题的课保留 — 已清理 1 条空壳会话记录。剩余 2 条。
+✅ [接力] shortId 去掉 session- 前缀 — 8aeef709
+✅ [接力] /teaching link 能用裸前 8 位命中带 session- 前缀的会话 — 汇编语言 / 第3章 / 已挂到会话 aaaa1111 的课程：「汇编语言」：进度「第3章」，已讲完 1 
+✅ [并账] 两会话里同一笔欠账只合并成 1 条（不能按引用翻倍） — a=1 b=1
+✅ [并账] 换叫法（分数运算 / 分数运算（下册））仍是同一门课 — 分数运算（下册） vs 分数运算（下册）
+✅ [接力] 全已销的课在接力线索里不算"欠账未销" — - 「化学」：第1章，已讲 1 节（会话 sync-c-3）## 本轮必做：给学生的用法提示（本会话只做一次）
+✅ [新手教程] 首次注入含"原话输出三句"硬指令 — 「开启教师模式」，或者直接把要学的内容发给我。
+> 想收工说「下课」；想查进度敲 /teaching status。
+
+输出完这三行就收住，不要继续推销其它功能，也不要展开讲规程。
+✅ [新手教程] 同一会话第二次不再出现
+✅ [新手教程] 换会话仍各一次
+✅ [并账] 第二次启动再同步，欠账条数不变（幂等） — 第二次=1
+✅ [大纲] 9 行 5 微点通过体检（v0.10.2 门槛 5 行 / 4 微点） — 已收下教学大纲（9 行、5 处「微点」），已写到：C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-relay-N3FhGx\projects\量子力学入门\03-产出\教学大纲.md（同一门课共用这一份，后提交的覆盖）。
+✅ [大纲] 确认后进入 ready 并给出回执码 — ready TM-K4DT
+✅ [大纲] 未开课重提：回执码作废、回到待确认 — syllabus / 无码
+✅ [大纲] 回执码开课后阶段为 teaching — teaching
+✅ [大纲] 已开课重提：确认状态与回执码都保留 — teaching / confirmed / TM-592T
+✅ [大纲] 4 行短大纲被体检拦下 — 大纲体检没过，先改：
+✅ [大纲] force 强推留痕 — true
+
+────────────────────────────────────────
+结果：184/184 通过
+
+插件自报日志：
+  · [teaching-mode] apply:enter state=C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teaching-mode-test-28108.json
+  · [teaching-mode] apply:section-ok
+  · [teaching-mode] apply:command-ok
+  · [teaching-mode] apply:tools-ok 9
+  · [teaching-mode] apply:exam-gate-skip no-guard-api
+  · [teaching-mode] apply:events-ok
+  · [teaching-mode] apply:lesson-watch-ok
+  · [teaching-mode] apply:done
+  · [teaching-mode] auto-on auto1
+  · [teaching-mode] auto-off auto1
+  · [teaching-mode] auto-on auto3
+✅ 客户端文件可在浏览器上下文执行
+✅ 调用了 window.__ModuleLoader__.load — load 调用 1 次
+✅ 声明了模块 id — dsh-teaching-mode
+✅ 提供了 factory 函数
+✅ factory 返回插件模块
+✅ 模块导出 name — dsh-teaching-mode
+✅ 模块导出 apply
+✅ 模块声明 inject — []
+✅ apply 执行无异常
+✅ 注册了 3 个 slot（对话页签 + 设置页 + 新手引导条） — 实际 3
+✅ 挂着 conversation.view 页签 — conversation.view
+✅ 挂着 settings.section 设置页 — settings.section
+✅ 挂着 shell.overlay 新手引导浮层 — shell.overlay
+✅ 引导条首次渲染出可见内容 — yes
+✅ 引导条是 fixed 浮层（不占文档流，空白会话也可见） — fixed
+✅ 提供了 component
+✅ 提供了 label — 教学
+✅ component 可渲染出元素树 — TeachingPanel
+✅ 面板含中文标题 — 教师模式 | 让 AI 按老师的方式讲课：一次一个知识点，讲完就测 | 教学流程 | ① 备课：先问课题与教材 → 有材
+✅ 面板含关键铁律（讲透/条数/不抢跑/作业）
+✅ 面板含命令用法
+✅ 面板含三级粒度说明
+✅ 缺少 slots 服务时优雅降级（不抛错）
+✅ 设置页可渲染 — SettingsPage
+✅ 设置页含插件名称 — 教师模式 | 让 AI 按老师的方式讲课：一次一个知识点，讲完就测 | 默认不打扰：插件只注入极轻的
+✅ 设置页含开关文案
+✅ 设置页含用法说明
+✅ 设置页自定义 label — 教学
+
+────────────────────────────────────────
+结果：28/28 通过
+✅ Config schema 导出成功 — （已解析到 schemastery 桩）
+✅ schema 默认值：defaultOn 缺省为 false — {"defaultOn":false,"statePath":"","rulesText":"","extraRules":""}
+✅ [defaultOn=true] 新会话自动开启 — {"on":true,"subject":"","material":"","chapter":"","chapterNote":"","currentSection":"","nextSection":"","learnedSections":[],"finished":[],"debts":[],"debtSeq":0,"recentMistakes":[],"mistakeStats":{"total":0,"byLayer":{}},"generatedChapters":[],"learnedChapters":[],"nextChapter":"","examDate":"","examTypes":"","examScope":"","examPapers":"","dataDir":"","cwd":"D:\\new dsh","prep":"","phase":"","materialMode":"","requirements":"","syllabus":null,"receipt":"","startedAt":"","updatedAt":"2026-12-08T11:28:30.107Z"}
+✅ [defaultOn=true] 状态已落盘
+✅ [用户关过] 默认值不覆盖用户选择 — {"on":false,"subject":"","material":"","chapter":"","chapterNote":"","currentSection":"","nextSection":"","learnedSections":[],"finished":[],"debts":[],"debtSeq":0,"recentMistakes":[],"mistakeStats":{"total":0,"byLayer":{}},"generatedChapters":[],"learnedChapters":[],"nextChapter":"","examDate":"","examTypes":"","examScope":"","examPapers":"","dataDir":"","cwd":"D:\\new dsh","prep":"","phase":"","materialMode":"","requirements":"","syllabus":null,"receipt":"","startedAt":"","updatedAt":"2026-12-08T11:28:30.113Z"}
+✅ [defaultOn=false] 新会话不自动开启 — {"on":false,"subject":"","material":"","chapter":"","chapterNote":"","currentSection":"","nextSection":"","learnedSections":[],"finished":[],"debts":[],"debtSeq":0,"recentMistakes":[],"mistakeStats":{"total":0,"byLayer":{}},"generatedChapters":[],"learnedChapters":[],"nextChapter":"","examDate":"","examTypes":"","examScope":"","examPapers":"","dataDir":"","cwd":"D:\\new dsh","prep":"","phase":"","materialMode":"","requirements":"","syllabus":null,"receipt":"","startedAt":"","updatedAt":"2026-12-08T11:28:30.126Z"}
+✅ [落盘] 会话工作目录已记录 — D:\new dsh
+✅ [落盘] 未设课题时不瞎猜目录 — (空，正确)
+✅ [落盘] 目录落在该对话工作区内 — D:\new dsh\projects\模式识别\03-产出
+✅ [落盘] 课题名做了文件名安全处理 — \home\u\proj\projects\模式识别课\03-产出
+✅ [落盘] 缺 cwd 或课题时返回空串
+✅ [自愈] 目录存在时不动 dataDir — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teach-selfheal-5768\projects\化学\03-产出
+✅ [自愈] 旧目录消失后自动跟随 — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teach-selfheal-5768\projects\化学（必修一）\03-产出
+✅ [自愈] 新目录确实存在 — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teach-selfheal-5768\projects\化学（必修一）\03-产出
+✅ [自愈] 重算结果也不存在时不瞎猜 — C:\Users\jun19\AppData\Local\Temp\dsh-ECITWU\teach-selfheal-5768\projects\不存在的课\03-产出
+✅ [自愈] 没设课题时不动
+
+────────────────────────────────────────
+结果：16/16 通过
