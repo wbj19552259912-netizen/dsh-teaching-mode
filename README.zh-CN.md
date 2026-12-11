@@ -1,5 +1,7 @@
 # dsh-teaching-mode · 教师模式
 
+![dsh-teaching-mode · 教师模式](docs/banner.png)
+
 [![npm version](https://img.shields.io/npm/v/dsh-teaching-mode.svg)](https://www.npmjs.com/package/dsh-teaching-mode)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![tests](https://img.shields.io/badge/tests-228%20passing-brightgreen.svg)](#开发)
