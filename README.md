@@ -75,6 +75,16 @@ git clone https://github.com/wbj19552259912-netizen/dsh-teaching-mode.git
 
 Restart DSH (or reload the profile) afterwards.
 
+## Companion plugin: clickable quiz cards
+
+Teaching mode writes each quiz as a `teaching-quiz` code block inside the reply body (so the lecture and the card arrive in the same message). To turn those blocks into clickable cards, also install:
+
+```sh
+npm install dsh-teaching-quiz
+```
+
+then install it the same way as `dsh-teaching-mode` (`plugin_manager` → `install_bundle`, target `dsh-teaching-quiz`) and refresh the web page. It is a pure client-side renderer: it works on its own (any reply containing a `teaching-quiz` block gets rendered), and without it the blocks stay plain text. See [`dsh-teaching-quiz/README.md`](dsh-teaching-quiz/README.md).
+
 ## No settings page — commands only
 
 This plugin ships **no UI surface**: there is no settings page and no conversation side panel. Everything runs through the `/teaching` commands and the teacher-mode tools.

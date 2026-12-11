@@ -1,0 +1,27 @@
+{
+  "name": "dsh-teaching-quiz",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "教师模式配套：把正文里的 teaching-quiz 代码块渲染成可点击的交互题卡，点击后把作答作为普通用户消息发回会话。",
+  "keywords": ["dsh", "deepseek-harness", "plugin", "quiz", "teaching", "card"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wbj19552259912-netizen/dsh-teaching-mode.git",
+    "directory": "dsh-teaching-quiz"
+  },
+  "homepage": "https://github.com/wbj19552259912-netizen/dsh-teaching-mode",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "README.md"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-chat"]
+    }
+  }
+}

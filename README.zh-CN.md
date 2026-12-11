@@ -90,6 +90,16 @@ git clone https://github.com/wbj19552259912-netizen/dsh-teaching-mode.git
 
 装完重启 DSH（或让 profile 重新加载）。
 
+## 配套插件：可点题卡
+
+教师模式把每道题写成正文里的 `teaching-quiz` 代码块（讲解放正文、题卡紧跟其后，同一条消息到达），要把它变成可点的卡片，再装一个：
+
+```sh
+npm install dsh-teaching-quiz
+```
+
+装法与 `dsh-teaching-mode` 相同（`plugin_manager` → `install_bundle`，target 传 `dsh-teaching-quiz`），装完刷新网页。它是纯客户端渲染器：单独也能用（任何带 `teaching-quiz` 代码块的回复都会被渲染），不装则代码块保持纯文本。详见 [`dsh-teaching-quiz/README.md`](dsh-teaching-quiz/README.md)。
+
 ## 没有界面，只有命令
 
 这个插件**不提供任何界面**：没有设置页，也没有对话侧边栏。全部靠 `/teaching` 命令和教师模式工具驱动。
